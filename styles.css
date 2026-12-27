@@ -1,102 +1,172 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    font-family: Arial, sans-serif;
-    background-color: #f0f2f5;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f0f2f5;
+  color: #1c1e21;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 
-.container {
-    text-align: center;
-    width: 500px; /* Increase container width */
-    padding: 25px;
+.topbar {
+  display: none;
 }
 
 .logo {
-    color: #1877f2;
-    font-size: 60px;
-    font-weight: bold;
-    margin-bottom: 10px;
-    text-align: center; /* Center-align the logo text */
+  color: #1877f2;
+  font-weight: bold;
+  letter-spacing: -1px;
 }
 
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px 20px;
+}
+
+.brand {
+  flex: 1 1 400px;
+  max-width: 500px;
+  text-align: left;
+  padding-top: 10px;
+}
+.logo-large {
+  font-size: 60px;
+  margin-bottom: 8px;
+}
 .subtitle {
-    font-size: 14px;
-    color: #606770;
-    margin-bottom: 20px;
+  font-size: 20px;
+  line-height: 1.4;
+  max-width: 400px;
+}
+
+.right-col {
+  flex: 1 1 320px;
+  max-width: 400px;
 }
 
 .login-form {
-    background-color: #ffffff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
-    width: 450px; 
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 8px 16px rgba(0, 0, 0, 0.1);
 }
-
 .input-field {
-    width: 100%;
-    padding: 10px;
-    margin: 8px 0;
-    border: 1px solid #dddfe2;
-    border-radius: 4px;
-    font-size: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 17px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
-
+.input-field:focus {
+  outline: none;
+  border-color: #1877f2;
+  box-shadow: 0 0 0 3px #1877f233;
+}
+.login-btn,
+.create-account-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    transform 0.1s;
+}
 .login-btn {
-    width: 100%;
-    padding: 10px;
-    background-color: #1877f2;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 16px;
-    cursor: pointer;
+  background-color: #1877f2;
+  margin-top: 4px;
 }
-
 .login-btn:hover {
-    background-color: #145dbf;
+  background-color: #166fe5;
+}
+.login-btn:active {
+  transform: scale(0.98);
 }
 
 .forgot-password {
-    display: block;
-    margin-top: 10px;
-    color: #1877f2;
-    font-size: 12px;
-    text-decoration: none;
+  display: block;
+  text-align: center;
+  margin: 16px 0;
+  color: #1877f2;
+  font-size: 14px;
+  text-decoration: none;
+}
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #dadde1;
+  margin-bottom: 20px;
 }
 
 .create-account-btn {
-    width: 100%;
-    padding: 10px;
-    background-color: #42b72a;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 16px;
-    cursor: pointer;
-    margin-top: 10px;
+  background-color: #42b72a;
+  width: auto;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: block;
 }
-
 .create-account-btn:hover {
-    background-color: #36a420;
+  background-color: #36a420;
 }
 
 .create-page {
-    font-size: 12px;
-    color: #606770;
-    margin-top: 20px;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 28px;
+}
+.create-page a {
+  color: #1c1e21;
+  text-decoration: none;
+  font-weight: bold;
+}
+.create-page a:hover {
+  text-decoration: underline;
 }
 
-.create-page a {
-    color: #1877f2;
-    text-decoration: none;
-    font-weight: bold;
+@media (max-width: 760px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 20px;
+  }
+  .brand {
+    text-align: center;
+    padding-top: 0;
+  }
+  .subtitle {
+    margin: 0 auto;
+  }
+  .logo-large {
+    font-size: 46px;
+  }
 }
